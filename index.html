@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jokes Wiki 維基巴科，笑話收藏。">
+<title>首頁 — Jokes Wiki 維基巴科</title>
+<style>
+
+:root { --paper:#fff; --ink:#202122; --muted:#54595d; --link:#36c; --border:#a2a9b1; --soft:#eaecf0; --surface:#f8f9fa; --article-size:20px; --content-width:960px; --home-width:1160px; color-scheme:light; }
+* { box-sizing:border-box; }body,body * { font-family:"Songti TC","Songti SC","STSong","SimSun",serif!important; }
+body { margin:0; background:var(--paper); color:var(--ink); font-size:14px; line-height:1.6; }a { color:var(--link); text-decoration:none; }a:hover { text-decoration:underline; }button,input,select { font:inherit; }button,select,summary { cursor:pointer; }[hidden] { display:none!important; }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline:2px solid var(--link); outline-offset:3px; }.skip { position:absolute; top:-90px; left:20px; z-index:20; padding:12px; background:var(--paper); }.skip:focus { top:8px; }
+.header { max-width:1650px; min-height:80px; padding:12px 32px; margin:auto; display:flex; align-items:center; gap:18px; }.icon-button { border:0; background:none; color:var(--ink); display:grid; place-items:center; padding:8px; border-radius:2px; }.icon-button:hover { background:var(--soft); }.icon-button svg { width:22px; height:22px; }
+.brand { color:var(--ink); display:flex; align-items:center; gap:10px; flex-shrink:0; }.brand:hover { text-decoration:none; }.brand-globe { width:50px; height:50px; flex-shrink:0; }.brand-zh { font-size:27px; font-weight:700; line-height:1.15; letter-spacing:3px; }.brand-tagline { font-size:14px; line-height:1.6; letter-spacing:1px; }
+.search { display:flex; width:min(480px,38vw); margin-left:24px; }.search label { display:flex; align-items:center; flex:1; min-width:0; gap:8px; border:1px solid #72777d; padding:0 10px; }.search label:focus-within { box-shadow:inset 0 0 0 2px var(--link); }.search svg { width:18px; height:18px; color:var(--muted); flex-shrink:0; }.search input { color:var(--ink); background:none; padding:5px 0; width:100%; min-width:0; border:0; outline:0; }.search button { background:var(--surface); color:var(--ink); font-weight:bold; padding:4px 14px; border:1px solid #72777d; border-left:0; border-radius:0 2px 2px 0; }.search button:hover { background:var(--soft); }.header-nav { margin-left:auto; display:flex; align-items:center; gap:16px; }.mode-button { border:0; background:none; color:var(--link); white-space:nowrap; padding:7px 0; }.mobile-appearance { display:none; }
+.layout { display:grid; grid-template-columns:150px minmax(0,var(--content-width)) 160px; gap:40px; max-width:1650px; padding:34px 32px 0; margin:auto; justify-content:center; }body[data-page="home"] .layout { grid-template-columns:minmax(0,var(--home-width)) 160px; }body[data-width="wide"] { --content-width:1200px; --home-width:1400px; }
+.sidebar,.appearance { min-width:0; padding-top:52px; }.sticky { position:sticky; top:24px; max-height:calc(100vh - 48px); overflow:auto; }.side-heading { display:flex; align-items:center; gap:12px; font-size:14px; margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--soft); }.sidebar nav { margin-bottom:24px; }.sidebar a { display:block; padding:6px 0; font-size:14px; }.sidebar a.current { color:var(--ink); font-weight:bold; }
+body[data-page="home"] .sidebar { display:none; }body[data-page="home"].menu-open .sidebar { display:block; position:absolute; z-index:6; top:78px; left:32px; width:215px; border:1px solid var(--border); background:var(--paper); padding:18px; box-shadow:0 2px 8px #0002; }body[data-page="home"] .sidebar .sticky { position:static; }
+main { min-width:0; font-size:var(--article-size); }.title-row { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); }h1 { font-size:30px; font-weight:normal; line-height:1.4; margin:0; padding-bottom:7px; }body[data-page="home"] .title-row { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); border:0; }
+.tabs { display:flex; align-items:stretch; justify-content:space-between; gap:20px; border-bottom:1px solid var(--border); font-size:14px; margin-bottom:0; }.tabs-group { display:flex; align-items:stretch; gap:22px; }.tabs .selected,.tabs summary,.tabs a { display:inline-block; padding:10px 0 8px; }.tabs .selected { border-bottom:2px solid var(--ink); }.tabs details { position:relative; }.tabs summary { list-style:none; }.tabs summary:after { content:' ⌄'; }.tool-menu { position:absolute; z-index:5; top:100%; right:0; width:160px; padding:8px 14px; border:1px solid var(--border); background:var(--paper); box-shadow:0 2px 8px #0002; }.tool-menu button { padding:7px 0; border:0; background:none; color:var(--link); }.tool-menu a { display:block; padding:7px 0; }.language-select { border:0; background:var(--paper); color:var(--ink); font-size:14px; padding:8px 0; max-width:130px; }
+.wiki-welcome { display:flex; align-items:center; gap:28px; padding:32px 0 36px; min-height:198px; }.welcome-emblem { width:132px; height:132px; flex-shrink:0; }.welcome-emblem svg { width:100%; height:100%; }.welcome-name { font-size:38px; font-weight:700; letter-spacing:3px; line-height:1.35; margin:0 0 6px; }.welcome-tagline { font-size:20px; margin:0; }.welcome-english { color:var(--muted); margin:7px 0 0; font-size:14px; letter-spacing:.7px; }.welcome-navigation { margin-left:auto; text-align:right; min-width:140px; font-size:16px; }.welcome-count { margin:0 0 8px; color:var(--ink); }.welcome-count strong { color:var(--link); font-size:23px; }.welcome-links { display:flex; justify-content:flex-end; gap:20px; }
+.home-content-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:start; }.wiki-section { padding:0 0 24px; min-width:0; }.wiki-section h2 { border:0; padding:0; margin:0 0 20px; font-size:24px; font-weight:bold; color:var(--link); letter-spacing:2px; }.featured-title { font-size:1.12em; margin:0 0 8px; font-weight:bold; }.featured-date { color:var(--muted); font-size:14px; margin:0 0 14px; }.featured-excerpt { line-height:1.85; margin:0 0 18px; }.wiki-more { margin:0; text-align:right; font-size:14px; }.recent-box { padding:24px; border:1px solid var(--soft); }.recent-box h2 { color:var(--muted); }.recent-list { padding-left:22px; margin:0; }.recent-list li { padding:0 0 14px 3px; }.recent-list time { display:block; margin-top:3px; font-size:14px; color:var(--muted); }.home-bottom-link { border-top:1px solid var(--soft); padding-top:16px; margin:32px 0 0; font-size:14px; }
+.joke-meta { margin:20px 0 30px; color:var(--muted); font-size:14px; }.story { max-width:44em; line-height:1.95; }.story p { margin:0 0 1.35em; }.backlinks { margin:28px 0 0; padding-top:16px; border-top:1px solid var(--soft); font-size:14px; }.wikitable { border-collapse:collapse; background:var(--surface); width:100%; margin:20px 0; font-size:1em; }.wikitable th,.wikitable td { border:1px solid var(--border); padding:10px 12px; text-align:left; }.wikitable th { background:var(--soft); }.date-cell { font-size:.8em; }.count-note { font-size:14px; margin:24px 0; color:var(--muted); }.index-empty { color:var(--muted); }
+.appearance fieldset { border:0; padding:0; margin:0 0 22px; }.appearance legend { width:100%; border-bottom:1px solid var(--soft); color:var(--muted); margin-bottom:8px; padding-bottom:8px; font-size:14px; }.appearance label { display:flex; align-items:center; gap:8px; padding:5px 0; font-size:14px; cursor:pointer; }.appearance input { accent-color:var(--link); width:17px; height:17px; margin:0; }.close-appearance { display:none; }.appearance-hide { border:0; border-radius:2px; background:var(--soft); color:var(--ink); font-size:12px; padding:2px 7px; }
+footer { border-top:1px solid var(--border); margin-top:40px; padding:22px 0 36px; font-size:12px; color:var(--muted); }.footer-links { display:flex; gap:22px; flex-wrap:wrap; }
+body[data-size="14"] { --article-size:14px; }body[data-size="16"] { --article-size:16px; }body[data-size="18"] { --article-size:18px; }body[data-size="20"] { --article-size:20px; }body[data-size="24"] { --article-size:24px; }body[data-size="28"] { --article-size:28px; }
+body[data-color="dark"] { --paper:#101418; --ink:#eaecf0; --muted:#a2a9b1; --link:#88a3e8; --border:#72777d; --soft:#272c31; --surface:#151a21; color-scheme:dark; }
+@media(min-width:1051px) { body.appearance-hidden .appearance { display:none; }body.appearance-hidden .layout { grid-template-columns:150px minmax(0,var(--content-width)); }body[data-page="home"].appearance-hidden .layout { grid-template-columns:minmax(0,var(--home-width)); }body.appearance-hidden .mobile-appearance { display:grid; } }
+@media(min-width:861px) { body:not([data-page="home"]).menu-hidden .sidebar { visibility:hidden; } }
+@media(max-width:1200px) { .layout { gap:28px; grid-template-columns:130px minmax(0,1fr) 150px; }.header { gap:12px; }.search { margin-left:12px; width:37vw; }.wiki-welcome { gap:18px; }.welcome-emblem { width:110px; height:110px; }.welcome-name { font-size:34px; }.home-content-grid { gap:22px; } }
+@media(max-width:1050px) { .layout { grid-template-columns:140px minmax(0,1fr); }body[data-page="home"] .layout { display:block; }.appearance { display:none; }.mobile-appearance { display:grid; }.appearance-open .appearance { display:block; position:fixed; top:80px; right:20px; z-index:8; width:220px; max-height:80vh; overflow:auto; padding:20px; border:1px solid var(--border); background:var(--paper); box-shadow:0 3px 15px #0003; }.appearance-open .appearance .sticky { position:static; max-height:none; }.close-appearance { display:block; border:0; background:none; color:var(--link); margin-left:auto; padding:0 0 12px; }.appearance-hide { display:none; } }
+@media(max-width:860px) { .layout { display:block; }.sidebar { display:none; }.menu-open .sidebar { display:block; position:absolute; top:78px; left:24px; z-index:6; width:210px; background:var(--paper); border:1px solid var(--border); padding:16px; box-shadow:0 2px 8px #0002; }.sidebar .sticky { position:static; }.search { margin-left:auto; }.welcome-navigation { min-width:100px; }.welcome-count { font-size:14px; }.welcome-count strong { font-size:20px; }.welcome-links { flex-direction:column; gap:3px; }.recent-box { padding:20px; }.home-content-grid { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); } }
+@media(max-width:600px) { .header { padding:12px 18px; flex-wrap:wrap; gap:10px; }.brand-globe { width:42px; height:42px; }.brand-zh { font-size:24px; }.brand-tagline { font-size:12px; }.header-nav { gap:12px; }.mode-button { font-size:13px; }.search { order:5; width:100%; margin:4px 0 0; }.layout { padding:18px 20px 0; }.tabs { font-size:13px; }.tabs-group { gap:16px; }.language-select { font-size:12px; max-width:108px; }.wiki-welcome { min-height:0; padding:28px 0; gap:14px; flex-wrap:wrap; }.welcome-emblem { width:68px; height:68px; }.welcome-name { font-size:28px; letter-spacing:1px; }.welcome-tagline { font-size:17px; }.welcome-english { font-size:12px; margin-top:3px; }.welcome-navigation { width:100%; display:flex; justify-content:space-between; align-items:center; text-align:left; margin:5px 0 0; padding-top:15px; border-top:1px solid var(--soft); }.welcome-count { margin:0; }.welcome-links { flex-direction:row; gap:20px; font-size:14px; }.home-content-grid { display:block; }.wiki-section h2 { font-size:23px; }.recent-box { margin-top:20px; }.featured-excerpt { font-size:var(--article-size); }.appearance-open .appearance { top:135px; }.menu-open .sidebar,body[data-page="home"].menu-open .sidebar { top:137px; left:20px; }.wikitable th,.wikitable td { padding:8px; }.story { line-height:1.9; } }
+@media print { .header,.sidebar,.appearance,.tabs,.backlinks,.welcome-navigation { display:none!important; }.layout,body[data-page="home"] .layout { display:block; padding:0; }body { --paper:#fff!important; --ink:#000!important; --muted:#54595d!important; --link:#000!important; }.story p { break-inside:avoid; } }
+
+
+.language-categories { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; padding:0 0 20px; margin:0 0 24px; border-bottom:1px solid var(--soft); font-size:16px; }.language-categories>span { color:var(--muted); }.language-categories a.active { font-weight:bold; color:var(--ink); text-decoration:underline; text-underline-offset:6px; }.recent-meta { color:var(--muted); font-size:14px; margin-top:3px; }.recent-meta time { display:inline; font-size:inherit; }.category-cell { font-size:.8em; }.empty-category { padding:8px 0 30px; }.empty-category h2 { font-size:24px; }.empty-category p { color:var(--muted); }
+</style>
+</head>
+<body data-page="home" data-size="20" data-width="standard" data-color="light">
+<a class="skip" id="skip-main" href="#main">跳至內容</a>
+<header class="header"><button class="icon-button" id="menu-toggle" type="button" aria-label="開關目錄" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<a class="brand" href="#home" aria-label="Jokes Wiki 維基巴科首頁">
+    <svg class="brand-globe" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5c-6 0-10 5-10 12v17C10 28 2 35 6 45c4 9 15 9 24 2 9 7 20 7 24-2 4-10-4-17-14-11V17C40 10 36 5 30 5Z" fill="var(--soft)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <div><div class="brand-zh">維基巴科</div><div class="brand-tagline">沒用的百科全書</div></div>
+  </a>
+<form class="search" role="search" id="search-form"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" id="search-input" aria-label="搜尋笑話" placeholder="搜尋笑話" required></label><button type="submit">搜尋</button></form>
+<nav class="header-nav" aria-label="外觀工具"><button class="mode-button" id="dark-toggle" type="button" aria-pressed="false">◐ 深色</button><button type="button" class="icon-button mobile-appearance" id="appearance-toggle" aria-label="外觀設定" aria-controls="appearance" aria-expanded="false">Aa</button></nav></header>
+<div class="layout"><aside class="sidebar" id="sidebar" aria-label="目錄"><div class="sticky"><h2 class="side-heading">目錄</h2><nav id="page-toc"></nav></div></aside>
+<main id="main" tabindex="-1"><div class="title-row"><h1 id="page-title">首頁</h1></div>
+<nav class="tabs" aria-label="頁面工具"><div class="tabs-group"><span class="selected" id="page-type">首頁</span><select class="language-select" id="language-select" aria-label="選擇中文版本"><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option></select></div><div class="tabs-group"><span class="selected">閱讀</span><details id="tools"><summary>工具</summary><div class="tool-menu"><button type="button" id="print-page">列印本頁</button><a href="#home">所有笑話</a></div></details></div></nav>
+<div id="page-content"><noscript>請啟用 JavaScript 以瀏覽內容。</noscript></div>
+<footer><nav class="footer-links"><span>Jokes Wiki · 維基巴科</span><a href="#home">首頁</a></nav></footer></main>
+<aside class="appearance" id="appearance" aria-label="外觀設定"><div class="sticky"><button class="close-appearance" id="appearance-close" type="button">關閉</button><h2 class="side-heading">外觀 <button class="appearance-hide" id="appearance-hide" type="button">隱藏</button></h2>
+<fieldset><legend>文字大小</legend><label><input type="radio" name="size" value="14">14 px</label><label><input type="radio" name="size" value="16">16 px</label><label><input type="radio" name="size" value="18">18 px</label><label><input type="radio" name="size" value="20" checked>20 px</label><label><input type="radio" name="size" value="24">24 px</label><label><input type="radio" name="size" value="28">28 px</label>
+</fieldset><fieldset><legend>寬度</legend><label><input type="radio" name="width" value="standard" checked>標準</label><label><input type="radio" name="width" value="wide">寬</label></fieldset>
+<fieldset><legend>色彩</legend><label><input type="radio" name="color" value="light" checked>淺色</label><label><input type="radio" name="color" value="dark">深色</label></fieldset></div></aside></div>
+<script>
+'use strict';
+const JOKES = [{"id": "joke-001", "title": "白頭翁", "date": "2026-12-16", "tags": ["諧音笑話", "鳥類"], "paragraphs": ["颱風天裡，飛沙走石，拔樹撼山。無家可歸的斑鳩撲棱撲棱地拍著翅膀，撞見一旁正抖擻著的白頭翁，問道：「白頭翁兄，風雨這麼大，你怎麼不回家啊？」", "白頭翁不語，只是搖了搖頭，噴出一堆雪糞。", "斑鳩這下也白了，指著白頭翁怒喝道：「你個鳥東西，噴得我他媽滿嘴都是！」說著，又指了指口中的白漿——黏黏稠稠的——「所以你到底為啥不回家呀？」", "白頭翁仍不語，只是噙著淚，朝一旁的狼藉一指，大聲喊道：「我巢吹了！」"], "language": "zh"}, {"id": "joke-002", "title": "巴士", "date": "2024", "language": "lzh", "paragraphs": ["古有一女童。上堂之期將至，遂信手取蕉，疾走若奔，幸上巴士。", "俄而擠簇，其人如湍流洶湧，步促而難止之。女童前後推搡，足不穩健；不慎脫手，蕉不翼飛。女速察之，迅乎以赤手截之。", "車至中站，其旁或曰：「小童，吾當有落耶！」"]}];
+const HAN_MAP = {"來":"来","個":"个","內":"内","則":"则","創":"创","問":"问","噴":"喷","媽":"妈","寬":"宽","將":"将","尋":"寻","導":"导","後":"后","搖":"摇","撲":"扑","擇":"择","擠":"挤","擻":"擞","啟":"启","書":"书","東":"东","條":"条","標":"标","樹":"树","歡":"欢","歸":"归","沒":"没","洶":"汹","淚":"泪","淺":"浅","湧":"涌","準":"准","滿":"满","漿":"浆","瀏":"浏","為":"为","無":"无","當":"当","穩":"稳","篩":"筛","糞":"粪","結":"结","維":"维","聲":"声","脫":"脱","與":"与","著":"着","藉":"借","處":"处","裡":"里","見":"见","覽":"览","觀":"观","設":"设","話":"话","語":"语","說":"说","請":"请","諧":"谐","讀":"读","車":"车","這":"这","選":"选","錄":"录","閉":"闭","開":"开","閱":"阅","關":"关","隱":"隐","難":"难","頁":"页","頭":"头","類":"类","風":"风","颱":"台","飛":"飞","體":"体","鳥":"鸟","鳩":"鸠","麼":"么"};
+const $ = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const simplify = value => Array.from(value,c=>HAN_MAP[c] || c).join('');
+let language='zh-Hant';
+try { if(localStorage.getItem('jokes-wiki-language')==='zh-Hans') language='zh-Hans'; } catch(_) {}
+const originalText=new WeakMap(), originalAttributes=new WeakMap();
+function translate() {
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()) {
+    const node=walker.currentNode;
+    if(node.parentElement.closest('script,style'))continue;
+    if(!originalText.has(node))originalText.set(node,node.nodeValue);
+    node.nodeValue=language==='zh-Hans'?simplify(originalText.get(node)):originalText.get(node);
+  }
+  document.querySelectorAll('[aria-label],[placeholder]').forEach(node=>{
+    if(!originalAttributes.has(node))originalAttributes.set(node,Object.fromEntries(['aria-label','placeholder'].filter(a=>node.hasAttribute(a)).map(a=>[a,node.getAttribute(a)])));
+    for(const [key,value] of Object.entries(originalAttributes.get(node)))node.setAttribute(key,language==='zh-Hans'?simplify(value):value);
+  });
+  document.documentElement.lang=language;
+  $('language-select').value=language;
+}
+const date=value=>/^\d{4}$/.test(value)?value+'年':value.replace(/^(\d+)-(\d+)-(\d+)$/,(_,y,m,d)=>`${y}年${+m}月${+d}日`);
+const LANGUAGES=[{id:'zh',label:'中文'},{id:'lzh',label:'文言文'},{id:'en',label:'English'}];
+const languageName=id=>LANGUAGES.find(item=>item.id===id)?.label||'';
+const dateMark=value=>/^\d{4}$/.test(value)?`<span class="year-date">${date(value)}</span>`:`<time datetime="${value}">${date(value)}</time>`;
+const categoryLink=joke=>`<a href="#home?lang=${joke.language}">${languageName(joke.language)}</a>`;
+function table(jokes) {
+ if(!jokes.length)return '<p class="index-empty">尚未收錄笑話。</p>';
+ return `<table class="wikitable"><thead><tr><th scope="col">笑話</th><th scope="col">語言</th><th scope="col">日期</th></tr></thead><tbody>${jokes.map(j=>`<tr><td><a href="#${j.id}">${esc(j.title)}</a></td><td class="category-cell">${categoryLink(j)}</td><td class="date-cell">${dateMark(j.date)}</td></tr>`).join('')}</tbody></table>`;
+}
+function getPage(route,params=new URLSearchParams()) {
+ const joke=JOKES.find(j=>j.id===route);
+ if(joke)return {title:joke.title,type:'條目',toc:[[joke.id,'正文'],['home','所有笑話']],html:`<p class="joke-meta">${categoryLink(joke)} · ${dateMark(joke.date)}</p><article class="story" aria-label="笑話正文">${joke.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</article><nav class="backlinks"><a href="#home">← 所有笑話</a></nav>`};
+ if(route==='search') {
+   const q=params.get('q')||'', term=simplify(q).toLocaleLowerCase();
+   const matches=term?JOKES.filter(j=>simplify([j.title,languageName(j.language),j.date,...j.paragraphs].join(' ')).toLocaleLowerCase().includes(term)):[];
+   return {title:'搜尋結果',type:'搜尋',toc:[['home','首頁']],html:`<p class="count-note">「${esc(q)}」：${matches.length} 則結果</p>${table(matches)}`};
+ }
+ const requested=params.get('lang');
+ const selected=LANGUAGES.some(item=>item.id===requested)?requested:'';
+ const filtered=JOKES.filter(j=>!selected||j.language===selected).sort((a,b)=>b.date.localeCompare(a.date));
+ const featured=filtered[0];
+ const suffix=selected?'?lang='+selected:'';
+ const introduction=`<section class="wiki-welcome" aria-label="維基巴科"><div class="welcome-emblem"><svg class="welcome-logo" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5c-6 0-10 5-10 12v17C10 28 2 35 6 45c4 9 15 9 24 2 9 7 20 7 24-2 4-10-4-17-14-11V17C40 10 36 5 30 5Z" fill="var(--soft)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div class="welcome-wordmark"><h2 class="welcome-name"><a href="#home">維基巴科</a></h2><p class="welcome-tagline">沒用的百科全書</p><p class="welcome-english" lang="en">Jokes Wiki</p></div><nav class="welcome-navigation" aria-label="首頁導覽"><p class="welcome-count">已有 <strong>${JOKES.length}</strong> 則笑話</p><div class="welcome-links"><a href="#home/recent">所有笑話</a><a href="#search">搜尋</a></div></nav></section>`;
+ const filters=`<nav class="language-categories" aria-label="依語言分類"><span>語言：</span><a href="#home" ${!selected?'class="active" aria-current="page"':''}>全部</a>${LANGUAGES.map(item=>`<a href="#home?lang=${item.id}" ${selected===item.id?'class="active" aria-current="page"':''}>${item.label}</a>`).join('')}</nav>`;
+ const panels=featured?`<div class="home-content-grid"><section class="wiki-section" id="featured"><h2>精選笑話</h2><p class="featured-title"><a href="#${featured.id}">〈${esc(featured.title)}〉</a></p><p class="featured-date">${categoryLink(featured)} · ${dateMark(featured.date)}</p><p class="featured-excerpt">${esc(featured.paragraphs[0])}</p><p class="wiki-more"><a href="#${featured.id}">閱讀全文 →</a></p></section><section class="wiki-section recent-box" id="recent"><h2>${selected?languageName(selected)+'笑話':'最新收錄'}</h2><ul class="recent-list">${filtered.map(j=>`<li><a href="#${j.id}">${esc(j.title)}</a><div class="recent-meta">${categoryLink(j)} · ${dateMark(j.date)}</div></li>`).join('')}</ul></section></div>`:`<section id="recent" class="empty-category"><h2>${languageName(selected)}</h2><p>尚未收錄笑話。</p></section>`;
+ return {title:'首頁',type:'首頁',toc:[['home','首頁'],...(featured?[[`home/featured${suffix}`,'精選笑話']]:[]),[`home/recent${suffix}`,'所有笑話']],html:`${introduction}${filters}${panels}`};
+}
+function render() {
+ const [path='home',query='']=(location.hash.slice(1)||'home').split('?');
+ const [route,section]=path.split('/');
+ const params=new URLSearchParams(query);
+ const page=getPage(route,params);
+ document.body.dataset.page=(route==='search'||JOKES.some(j=>j.id===route))?'article':'home';
+ $('page-title').textContent=page.title;
+ $('page-type').textContent=page.type;
+ $('page-content').innerHTML=page.html;
+ $('page-toc').innerHTML=page.toc.map(([target,label])=>`<a href="#${esc(target)}">${esc(label)}</a>`).join('');
+ $('tools').open=false;
+ document.title=language==='zh-Hans'?simplify(page.title+' — Jokes Wiki 維基巴科'):page.title+' — Jokes Wiki 維基巴科';
+ if(route==='search')$('search-input').value=params.get('q')||'';
+ document.body.classList.remove('menu-open');syncMenu();translate();if(section && $(section))$(section).scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+function remember(key,value) { try { localStorage.setItem('jokes-wiki-'+key,value); }catch(_){} }
+const allowed={size:['14','16','18','20','24','28'],width:['standard','wide'],color:['light','dark']};
+function preference(key,value) {
+ if(!allowed[key]?.includes(value))return;
+ document.body.dataset[key]=value;remember(key,value);
+ document.querySelectorAll(`.appearance input[name="${key}"]`).forEach(input=>input.checked=input.value===value);
+ const dark=document.body.dataset.color==='dark';
+ $('dark-toggle').textContent=dark?'☀ 淺色':'◐ 深色';
+ // This label changes independently of page rendering.
+ const node=$('dark-toggle').firstChild;if(node)originalText.delete(node);
+ $('dark-toggle').setAttribute('aria-pressed',String(dark));translate();
+}
+$('language-select').addEventListener('change',e=>{language=e.target.value;remember('language',language);render();});
+$('dark-toggle').addEventListener('click',()=>preference('color',document.body.dataset.color==='dark'?'light':'dark'));
+$('search-form').addEventListener('submit',e=>{e.preventDefault();const q=$('search-input').value.trim();if(!q)return;const hash='#search?q='+encodeURIComponent(q);if(location.hash===hash)render();else location.hash=hash;});
+$('print-page').addEventListener('click',()=>window.print());
+$('skip-main').addEventListener('click',e=>{e.preventDefault();$('main').focus();$('main').scrollIntoView();});
+const mobile=window.matchMedia('(max-width:860px)');
+function syncMenu() {$('menu-toggle').setAttribute('aria-expanded',String((mobile.matches||document.body.dataset.page==='home')?document.body.classList.contains('menu-open'):!document.body.classList.contains('menu-hidden')));}
+$('menu-toggle').addEventListener('click',()=>{document.body.classList.toggle((mobile.matches||document.body.dataset.page==='home')?'menu-open':'menu-hidden');syncMenu();});mobile.addEventListener('change',syncMenu);
+function appearance(open){if(window.innerWidth>1050){document.body.classList.toggle('appearance-hidden',!open);}else{document.body.classList.toggle('appearance-open',open);}$('appearance-toggle').setAttribute('aria-expanded',String(open));}
+$('appearance-toggle').addEventListener('click',()=>appearance(window.innerWidth>1050?document.body.classList.contains('appearance-hidden'):!document.body.classList.contains('appearance-open')));
+$('appearance-hide').addEventListener('click',()=>appearance(false));
+$('appearance-close').addEventListener('click',()=>{appearance(false);$('appearance-toggle').focus();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')appearance(false);});
+document.querySelectorAll('.appearance input').forEach(input=>input.addEventListener('change',()=>preference(input.name,input.value)));
+for(const key of Object.keys(allowed)){try{const saved=localStorage.getItem('jokes-wiki-'+key);if(allowed[key].includes(saved))preference(key,saved);}catch(_){}}
+window.addEventListener('hashchange',render);render();
+</script></body></html>
